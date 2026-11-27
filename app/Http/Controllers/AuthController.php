@@ -38,7 +38,7 @@ class AuthController extends Controller
 
     public function login(LoginRequest $request)
     {
-        $credenciales = $request->only('email', 'password') + ['confirmado' => true];
+        $credenciales = $request->only('email', 'password') + ['confirmado' => true, 'activo' => true];
 
         if (! Auth::attempt($credenciales)) {
             // Mensaje genérico: no revela si el correo existe

@@ -8,10 +8,13 @@ use Illuminate\Database\QueryException;
 
 class ServiceController extends Controller
 {
-    // Catálogo público
+    // Catálogo público: los visitantes solo ven los servicios activos
     public function index()
     {
-        $servicios = Service::orderBy('nombre')->get();
+        $esAdmin = auth()->check() && auth()->user()->admin;
+
+        $servicios = Service::when(! $esAdmin, fn ($q) => $q->where('activo', true))
+            ->orderBy('nombre')->get();
 
         return view('servicios.index', compact('servicios'));
     }
@@ -23,7 +26,7 @@ class ServiceController extends Controller
 
     public function store(ServiceRequest $request)
     {
-        Service::create($request->validated());
+        Service::create($this->datos($request));
 
         return redirect()->route('servicios.index')->with('exito', 'Servicio creado correctamente.');
     }
@@ -35,7 +38,7 @@ class ServiceController extends Controller
 
     public function update(ServiceRequest $request, Service $servicio)
     {
-        $servicio->update($request->validated());
+        $servicio->update($this->datos($request));
 
         return redirect()->route('servicios.index')->with('exito', 'Servicio actualizado correctamente.');
     }
@@ -45,7 +48,7 @@ class ServiceController extends Controller
         // Integridad referencial: no se borra un servicio que ya tiene citas
         if ($servicio->appointments()->exists()) {
             return redirect()->route('servicios.index')
-                ->with('error', 'No se puede eliminar "' . $servicio->nombre . '" porque tiene citas asociadas.');
+                ->with('error', 'No se puede eliminar "' . $servicio->nombre . '" porque tiene citas asociadas. Puedes desactivarlo.');
         }
 
         try {
@@ -56,5 +59,11 @@ class ServiceController extends Controller
         }
 
         return redirect()->route('servicios.index')->with('exito', 'Servicio eliminado correctamente.');
+    }
+
+    /** Datos validados más el checkbox "activo" (un checkbox sin marcar no se envía). */
+    private function datos(ServiceRequest $request): array
+    {
+        return array_merge($request->validated(), ['activo' => $request->boolean('activo')]);
     }
 }

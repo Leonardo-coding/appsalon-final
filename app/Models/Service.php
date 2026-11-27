@@ -9,9 +9,13 @@ class Service extends Model
     protected $table = 'servicios';
     public $timestamps = false;
 
-    protected $fillable = ['nombre', 'precio'];
+    protected $fillable = ['nombre', 'precio', 'descripcion', 'duracion', 'activo'];
 
-    protected $casts = ['precio' => 'decimal:2'];
+    protected $casts = [
+        'precio'   => 'decimal:2',
+        'duracion' => 'integer',   // minutos
+        'activo'   => 'boolean',
+    ];
 
     public function appointments()
     {

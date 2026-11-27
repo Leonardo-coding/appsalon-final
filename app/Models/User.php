@@ -4,10 +4,11 @@ namespace App\Models;
 
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Laravel\Sanctum\HasApiTokens;
 
 class User extends Authenticatable
 {
-    use Notifiable;
+    use HasApiTokens, Notifiable;
 
     // La tabla se llama "usuarios" y no sigue la convención de Laravel
     protected $table = 'usuarios';
@@ -15,7 +16,7 @@ class User extends Authenticatable
 
     protected $fillable = [
         'nombre', 'apellido', 'email', 'password',
-        'telefono', 'admin', 'confirmado', 'token',
+        'telefono', 'admin', 'confirmado', 'activo', 'token',
     ];
 
     protected $hidden = ['password', 'token'];
@@ -26,6 +27,7 @@ class User extends Authenticatable
             'password'   => 'hashed',   // Laravel aplica bcrypt automáticamente
             'admin'      => 'boolean',
             'confirmado' => 'boolean',
+            'activo'     => 'boolean',
         ];
     }
 
