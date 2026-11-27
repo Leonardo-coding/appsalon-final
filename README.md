@@ -4,7 +4,7 @@
 **Entrega final – Semana 16**
 
 Autor: Leonardo Martinez Chavez
-Repositorio: https://github.com/Leonardo-coding/appsalon
+Repositorio: https://github.com/Leonardo-coding/appsalon-final
 
 AppSalon es una aplicación web para gestionar un salón de belleza. Los clientes se registran, consultan el catálogo de servicios y reservan citas eligiendo varios servicios, una fecha y una hora disponible. El administrador gestiona servicios, usuarios, horarios y citas desde un panel, consulta reportes con gráficas y exporta la información a PDF y CSV. Además, el sistema expone una API REST protegida con tokens.
 
